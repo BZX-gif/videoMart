@@ -6,5 +6,5 @@ const securityHeaders=[
   {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
   {key:'Content-Security-Policy',value:"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; media-src 'self' https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.supabase.co"},
 ];
-const nextConfig:NextConfig={poweredByHeader:false,reactStrictMode:true,async headers(){return [{source:'/:path*',headers:securityHeaders}];}};
+const nextConfig:NextConfig={poweredByHeader:false,reactStrictMode:true,allowedDevOrigins:['*.e2b.app'],async headers(){return [{source:'/:path*',headers:securityHeaders}];}};
 export default nextConfig;

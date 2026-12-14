@@ -2,7 +2,7 @@
 
 ## Product boundary
 
-KLYVORA is a separate product identity and deployment. BlazeZoneX's project, Vercel deployment and Supabase project were not modified. Brand text is supplied through `NEXT_PUBLIC_BRAND_NAME`; logo/wordmark components are isolated for replacement. Initial seeded categories are Free Fire gaming categories; category rows are not hard-coded into listing records, leaving room for later verticals.
+VYDEORA is a separate product identity and deployment. BlazeZoneX's project, Vercel deployment and Supabase project were not modified. Brand text is supplied through `NEXT_PUBLIC_BRAND_NAME`; logo/wordmark components are isolated for replacement. Initial seeded categories are Free Fire gaming categories; category rows are not hard-coded into listing records, leaving room for later verticals.
 
 ## Runtime
 
