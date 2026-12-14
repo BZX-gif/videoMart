@@ -4,9 +4,9 @@ Do not conduct paid orders until the unresolved policy, tax, payment and operati
 
 ## One-time operator setup
 
-1. Confirm the KLYVORA Supabase project is active and the current migrations are applied.
+1. Confirm the dedicated marketplace Supabase project is active and the current migrations are applied.
 2. Create an account using the normal signup flow with an operator-controlled email and confirm it through Supabase Auth.
-3. In the KLYVORA project's SQL editor only, promote that known account after verifying its identity. Replace the quoted value with the operator's actual verified email; do not promote a public or seller account:
+3. In the dedicated marketplace project's SQL editor only, promote that known account after verifying its identity. Replace the quoted value with the operator's actual verified email; do not promote a public or seller account:
 
    ```sql
    update public.users

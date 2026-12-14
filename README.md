@@ -1,6 +1,6 @@
-# KLYVORA
+# VYDEORA
 
-A creator-to-creator licensing marketplace, beginning with original Free Fire gaming content. KLYVORA is a provisional, swappable brand; the product is independent and is not affiliated with Garena, Free Fire, YouTube or Google.
+A creator-to-creator licensing marketplace, beginning with original Free Fire gaming content. VYDEORA is an independent brand and is not affiliated with Garena, Free Fire, YouTube or Google.
 
 ## Current status
 

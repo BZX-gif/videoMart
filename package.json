@@ -1,9 +1,13 @@
 {
-  "name": "klyvora-marketplace",
+  "name": "vydeora-marketplace",
   "version": "0.1.0",
   "private": true,
-  "engines": {"node": "22.x"},
-  "overrides": {"zod": "^4.6.7"},
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
+  },
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
