@@ -1,0 +1,18 @@
+import { createClient } from '@/lib/supabase/server';
+export type ListingCardData={id:string;slug:string;title:string;category_id:string;duration_seconds:number|null;resolution:string|null;price_minor:number;currency:string;handle:string;thumbnail:string|null;licence:string;licence_price_minor:number};
+export async function getApprovedListings(filters:{q?:string;category?:string}={}){
+  const sb=await createClient();
+  if(!sb)return {listings:[] as ListingCardData[],configured:false,failed:false};
+  let query=sb.from('marketplace_listing_cards').select('id,slug,title,category_id,duration_seconds,resolution,price_minor,currency,handle,thumbnail_url,licence_kind,licence_price_minor,category_slug').order('title').limit(60);
+  if(filters.q){const needle=filters.q.replace(/[%_,()]/g,' ').trim();if(needle)query=query.ilike('title',`%${needle}%`);}
+  if(filters.category)query=query.eq('category_slug',filters.category);
+  let deadline:ReturnType<typeof setTimeout>;
+  const result=await Promise.race([
+    query.then(value=>({value,timedOut:false as const})),
+    new Promise<{value:null;timedOut:true}>(resolve=>{deadline=setTimeout(()=>resolve({value:null,timedOut:true}),1800);}),
+  ]);
+  clearTimeout(deadline!);
+  if(result.timedOut||!result.value||result.value.error)return {listings:[] as ListingCardData[],configured:true,failed:true};
+  const {data}=result.value;
+  return {listings:(data||[]).map((row:any)=>({id:row.id,slug:row.slug,title:row.title,category_id:row.category_id,duration_seconds:row.duration_seconds,resolution:row.resolution,price_minor:row.price_minor,currency:row.currency,handle:row.handle,thumbnail:row.thumbnail_url,licence:row.licence_kind,licence_price_minor:row.licence_price_minor})),configured:true,failed:false};
+}

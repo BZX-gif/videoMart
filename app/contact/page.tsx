@@ -1,0 +1,3 @@
+import { ContactForm } from '@/components/contact-form';
+export const metadata={title:'Contact'};
+export default function Contact(){return <section className="page-wrap"><div className="kicker">We’re listening</div><h1 style={{fontSize:52,letterSpacing:-3}}>Contact the team.</h1><p style={{maxWidth:640,color:'#aaa',lineHeight:1.8}}>For account, listing, purchase or licensing support, send a message. For copyright claims, use the dedicated rights report form so the matter enters the correct review queue.</p><div className="content-card" style={{maxWidth:650}}><ContactForm/></div><p style={{color:'#888',fontSize:12}}>There is no guaranteed response time during this early pilot. The marketplace has no published business address or support email yet.</p></section>}
