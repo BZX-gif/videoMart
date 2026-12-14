@@ -5,6 +5,8 @@ const hardening=readFileSync(new URL('../supabase/migrations/202612140002_securi
 const publicView=readFileSync(new URL('../supabase/migrations/202612140003_public_listing_view.sql',import.meta.url),'utf8');
 const transactionGuard=readFileSync(new URL('../supabase/migrations/202612140004_transaction_input_guard.sql',import.meta.url),'utf8');
 const moderation=readFileSync(new URL('../supabase/migrations/202612140005_moderation_state_guards.sql',import.meta.url),'utf8');
+const locatorSeal=readFileSync(new URL('../supabase/migrations/202612140010_private_locator_seal.sql',import.meta.url),'utf8');
+const reconciliation=readFileSync(new URL('../supabase/migrations/202612140011_reconciliation_guard.sql',import.meta.url),'utf8');
 describe('database security and workflow contract (migration-source checks)',()=>{
   it('enables row-level security across user, listing, purchase, money, copyright and admin data',()=>{
     for(const table of ['users','seller_profiles','listings','listing_assets','listing_licences','ownership_declarations','purchase_requests','purchases','licence_certificates','download_authorizations','transactions','seller_earnings','payout_requests','favourites','copyright_reports','admin_actions','notifications','contact_messages'])
@@ -57,5 +59,15 @@ describe('database security and workflow contract (migration-source checks)',()=
     expect(moderation).toContain("application_status in ('pending','approved')");
     expect(moderation).toContain("status='suspended'");
     expect(moderation).toContain('account/application is not eligible for approval');
+  });
+  it('keeps seller-controlled source locators out of buyer RLS even after purchase',()=>{
+    expect(locatorSeal).toContain('drop policy if exists listing_assets_authorized_read');
+    expect(locatorSeal).not.toContain('public.purchases');
+    expect(locatorSeal).toContain('l.seller_id=auth.uid() or public.is_admin()');
+  });
+  it('serializes payout balance checks and prevents duplicate payment references',()=>{
+    expect(reconciliation).toContain('for update');
+    expect(reconciliation).toContain('transaction_external_reference_unique');
+    expect(reconciliation).toContain('lower(external_reference)');
   });
 });

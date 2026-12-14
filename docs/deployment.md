@@ -2,7 +2,7 @@
 
 ## Current
 
-- Supabase project: `klyvora-videomart` (`iwzlsvwzkheohxzmdlgj`), `ap-south-1`, free plan selected. Nine database migrations are applied: foundation, security hardening, public listing projection, transaction input guard, moderation-state and evidence-review guards, operator bootstrap support, submission null guard, and fulfillment integrity. No credentials are stored in Git.
+- Supabase project: `klyvora-videomart` (`iwzlsvwzkheohxzmdlgj`), `ap-south-1`, free plan selected. Eleven database migrations are applied: foundation, security hardening, public listing projection, transaction input guard, moderation-state and evidence-review guards, operator bootstrap support, submission null guard, fulfillment integrity, private-locator protection and reconciliation guards. No credentials are stored in Git.
 - Local live preview runs via `npm run dev` on `0.0.0.0:3000` and uses the local ignored `.env.local`. The dev preview is not a production URL.
 - A separate Vercel project is created: `klyvora-marketplace` (`prj_8q5IiA8EcldYG0vxwOH4cTxvAwSo`), connected to this GitHub repository, with public Supabase URL/publishable-key and brand environment values. Its Vercel-provided alias is `klyvora-marketplace.vercel.app`, but no deployment exists yet and the URL is not live. Git-triggered deployments are disabled in the Vercel project settings; a deployment must be started explicitly. No custom domain was purchased or added. No paid service is enabled.
 

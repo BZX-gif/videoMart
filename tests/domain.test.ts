@@ -1,5 +1,5 @@
 import { describe,expect,it } from 'vitest';
-import { canReadOriginal,canTransitionListing,isEligibleAdmin,isLicenceAvailable,splitProvisionalEarnings,type PurchaseLike } from '../lib/domain';
+import { canReadPrivateSourceLocator,canTransitionListing,isEligibleAdmin,isLicenceAvailable,splitProvisionalEarnings,type PurchaseLike } from '../lib/domain';
 
 describe('authentication and authorization rules',()=>{
   it('restricts administrative privileges to active admin accounts',()=>{
@@ -15,12 +15,10 @@ describe('authentication and authorization rules',()=>{
     expect(canTransitionListing('pending','approved','admin')).toBe(true);
     expect(canTransitionListing('draft','approved','admin')).toBe(false);
   });
-  it('limits original access to seller, admin, or a licensed buyer',()=>{
-    expect(canReadOriginal({isAdmin:false,isSeller:false,isBuyer:false})).toBe(false);
-    expect(canReadOriginal({isAdmin:false,isSeller:false,isBuyer:true,purchaseState:'awaiting_manual_payment'})).toBe(false);
-    expect(canReadOriginal({isAdmin:false,isSeller:false,isBuyer:true,purchaseState:'licence_issued'})).toBe(true);
-    expect(canReadOriginal({isAdmin:false,isSeller:false,isBuyer:true,purchaseState:'delivered'})).toBe(true);
-    expect(canReadOriginal({isAdmin:true,isSeller:false,isBuyer:false})).toBe(true);
+  it('never reveals seller-controlled source locators to buyers, even after a licence',()=>{
+    expect(canReadPrivateSourceLocator({isAdmin:false,isSeller:false})).toBe(false);
+    expect(canReadPrivateSourceLocator({isAdmin:false,isSeller:true})).toBe(true);
+    expect(canReadPrivateSourceLocator({isAdmin:true,isSeller:false})).toBe(true);
   });
 });
 describe('licensing and ledger invariants',()=>{

@@ -13,8 +13,9 @@ export function splitProvisionalEarnings(grossMinor:number,sellerBasisPoints=850
   const sellerShare=Math.floor(grossMinor*sellerBasisPoints/10000);
   return {grossMinor,sellerShareMinor:sellerShare,marketplaceFeeMinor:grossMinor-sellerShare};
 }
-export function canReadOriginal(input:{isAdmin:boolean;isSeller:boolean;isBuyer:boolean;purchaseState?:PurchaseState}){
-  return input.isAdmin||input.isSeller||(input.isBuyer&&['licence_issued','delivery_pending','delivered'].includes(input.purchaseState||''));
+export function canReadPrivateSourceLocator(input:{isAdmin:boolean;isSeller:boolean}){
+  // Buyers receive manually coordinated material; seller-controlled storage URLs never leave owner/admin scope.
+  return input.isAdmin||input.isSeller;
 }
 export function canTransitionListing(from:string,to:string,actor:'seller'|'admin'){
   if(actor==='seller')return (from==='draft'||from==='rejected')&&to==='pending';
