@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe,expect,it } from 'vitest';
-const sql=readFileSync(new URL('../supabase/migrations/202612140001_klyvora_foundation.sql',import.meta.url),'utf8');
-const hardening=readFileSync(new URL('../supabase/migrations/202612140002_security_hardening.sql',import.meta.url),'utf8');
-const publicView=readFileSync(new URL('../supabase/migrations/202612140003_public_listing_view.sql',import.meta.url),'utf8');
-const transactionGuard=readFileSync(new URL('../supabase/migrations/202612140004_transaction_input_guard.sql',import.meta.url),'utf8');
-const moderation=readFileSync(new URL('../supabase/migrations/202612140005_moderation_state_guards.sql',import.meta.url),'utf8');
-const locatorSeal=readFileSync(new URL('../supabase/migrations/202612140010_private_locator_seal.sql',import.meta.url),'utf8');
-const reconciliation=readFileSync(new URL('../supabase/migrations/202612140011_reconciliation_guard.sql',import.meta.url),'utf8');
-const availableProjection=readFileSync(new URL('../supabase/migrations/202612140012_available_licence_listing_projection.sql',import.meta.url),'utf8');
+const sql=readFileSync(new URL('../supabase/migrations/20261214025539_klyvora_foundation.sql',import.meta.url),'utf8');
+const hardening=readFileSync(new URL('../supabase/migrations/20261214025746_security_hardening.sql',import.meta.url),'utf8');
+const publicView=readFileSync(new URL('../supabase/migrations/20261214025904_marketplace_listing_projection.sql',import.meta.url),'utf8');
+const transactionGuard=readFileSync(new URL('../supabase/migrations/20261214030122_transaction_input_guard.sql',import.meta.url),'utf8');
+const moderation=readFileSync(new URL('../supabase/migrations/20261214030215_moderation_state_guards.sql',import.meta.url),'utf8');
+const locatorSeal=readFileSync(new URL('../supabase/migrations/20261214030853_private_locator_seal_v2.sql',import.meta.url),'utf8');
+const reconciliation=readFileSync(new URL('../supabase/migrations/20261214030917_reconciliation_guard.sql',import.meta.url),'utf8');
+const availableProjection=readFileSync(new URL('../supabase/migrations/20261214031108_available_licence_listing_projection.sql',import.meta.url),'utf8');
+const userWriteProtection=readFileSync(new URL('../supabase/migrations/20261214134016_revoke_public_user_mutations.sql',import.meta.url),'utf8');
 describe('database security and workflow contract (migration-source checks)',()=>{
   it('enables row-level security across user, listing, purchase, money, copyright and admin data',()=>{
     for(const table of ['users','seller_profiles','listings','listing_assets','listing_licences','ownership_declarations','purchase_requests','purchases','licence_certificates','download_authorizations','transactions','seller_earnings','payout_requests','favourites','copyright_reports','admin_actions','notifications','contact_messages'])
@@ -74,5 +75,10 @@ describe('database security and workflow contract (migration-source checks)',()=
   it('does not advertise a sold-out licence in the public listing projection',()=>{
     expect(availableProjection).toContain('public.is_listing_license_available(l.id,x.kind)');
     expect(availableProjection).toContain("order by case x.kind when 'non_exclusive' then 0 else 1 end");
+  });
+  it('blocks direct role escalation through public.users',()=>{
+    expect(sql).toContain("case when wanted='seller' then 'seller'::public.account_role else 'buyer'::public.account_role end");
+    expect(userWriteProtection).toContain('revoke all on table public.users from anon, authenticated, public');
+    expect(userWriteProtection).toContain('grant select on table public.users to authenticated');
   });
 });
