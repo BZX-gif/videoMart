@@ -7,6 +7,7 @@ const transactionGuard=readFileSync(new URL('../supabase/migrations/202612140004
 const moderation=readFileSync(new URL('../supabase/migrations/202612140005_moderation_state_guards.sql',import.meta.url),'utf8');
 const locatorSeal=readFileSync(new URL('../supabase/migrations/202612140010_private_locator_seal.sql',import.meta.url),'utf8');
 const reconciliation=readFileSync(new URL('../supabase/migrations/202612140011_reconciliation_guard.sql',import.meta.url),'utf8');
+const availableProjection=readFileSync(new URL('../supabase/migrations/202612140012_available_licence_listing_projection.sql',import.meta.url),'utf8');
 describe('database security and workflow contract (migration-source checks)',()=>{
   it('enables row-level security across user, listing, purchase, money, copyright and admin data',()=>{
     for(const table of ['users','seller_profiles','listings','listing_assets','listing_licences','ownership_declarations','purchase_requests','purchases','licence_certificates','download_authorizations','transactions','seller_earnings','payout_requests','favourites','copyright_reports','admin_actions','notifications','contact_messages'])
@@ -69,5 +70,9 @@ describe('database security and workflow contract (migration-source checks)',()=
     expect(reconciliation).toContain('for update');
     expect(reconciliation).toContain('transaction_external_reference_unique');
     expect(reconciliation).toContain('lower(external_reference)');
+  });
+  it('does not advertise a sold-out licence in the public listing projection',()=>{
+    expect(availableProjection).toContain('public.is_listing_license_available(l.id,x.kind)');
+    expect(availableProjection).toContain("order by case x.kind when 'non_exclusive' then 0 else 1 end");
   });
 });
