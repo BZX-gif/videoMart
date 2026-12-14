@@ -1,0 +1,17 @@
+# Deployment status and plan
+
+## Current
+
+- Supabase project: `klyvora-videomart` (`iwzlsvwzkheohxzmdlgj`), `ap-south-1`, free plan selected. Nine database migrations are applied: foundation, security hardening, public listing projection, transaction input guard, moderation-state and evidence-review guards, operator bootstrap support, submission null guard, and fulfillment integrity. No credentials are stored in Git.
+- Local live preview runs via `npm run dev` on `0.0.0.0:3000` and uses the local ignored `.env.local`. The dev preview is not a production URL.
+- A separate Vercel project is created: `klyvora-marketplace` (`prj_8q5IiA8EcldYG0vxwOH4cTxvAwSo`), connected to this GitHub repository, with public Supabase URL/publishable-key and brand environment values. Its Vercel-provided alias is `klyvora-marketplace.vercel.app`, but no deployment exists yet and the URL is not live. Git-triggered deployments are disabled in the Vercel project settings; a deployment must be started explicitly. No custom domain was purchased or added. No paid service is enabled.
+
+## Required before a deployment can be treated as production-ready
+
+1. Create/configure a separate Vercel project and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable key only), `NEXT_PUBLIC_BRAND_NAME`, and `NEXT_PUBLIC_SITE_URL` for Development/Preview/Production as appropriate.
+2. Ensure a successful build from the active branch and set the exact Vercel deployment origin as Supabase Auth Site URL/redirect allow-list. The auth redirect list must not be broadly wildcarded without review.
+3. Provision a verified active administrator account and test moderation, manual fulfillment, copyright handling and delivery procedures end-to-end.
+4. Complete legal, tax, privacy, support response, refund/dispute and manual payment reviews before taking money.
+5. Verify deployment logs, security headers, Supabase RLS behavior and a real seller-to-buyer walkthrough without fabricated inventory.
+
+No production URL is listed until those steps produce an actually verified deployment. Vercel/Supabase free tiers have quotas and may pause or change; monitor current provider limits. Costs are expected to be $0 only while remaining inside free-tier limits and without paid domains, storage or email services.

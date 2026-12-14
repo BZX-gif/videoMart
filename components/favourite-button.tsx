@@ -1,0 +1,6 @@
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Heart } from 'lucide-react';
+import { createClient } from '@/lib/supabase/client';
+export function FavouriteButton({listingId,initial=false}:{listingId:string;initial?:boolean}){const [saved,setSaved]=useState(initial);const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const router=useRouter();async function toggle(){setBusy(true);setMessage('');try{const sb=createClient();const {data:{user}}=await sb.auth.getUser();if(!user){router.push('/login');return;}if(saved){const {error}=await sb.from('favourites').delete().eq('listing_id',listingId).eq('buyer_id',user.id);if(error)throw error;setSaved(false);}else{const {error}=await sb.from('favourites').insert({listing_id:listingId,buyer_id:user.id});if(error)throw error;setSaved(true);}}catch(e){setMessage(e instanceof Error?e.message:'Unable to update favourite.');}finally{setBusy(false)}}return <div><button className="button button-outline" aria-pressed={saved} onClick={toggle} disabled={busy}><Heart size={16} fill={saved?'currentColor':'none'}/>{saved?'Saved':'Save to favourites'}</button>{message&&<small className="form-error">{message}</small>}</div>}
