@@ -10,6 +10,8 @@ import './globals.css';
 import './studio.css';
 import './interior.css';
 import './design-system.css';
+import './frame.css';
+import './vision.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { SiteFrame } from '@/components/site-frame';
