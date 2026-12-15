@@ -46,10 +46,10 @@ export function Header() {
     <div className="vh-header-inner">
       <Brand />
       <nav className="vh-nav" aria-label="Main navigation">
-        <details className="vy-explore-menu" open={exploreOpen} onToggle={event => setExploreOpen(event.currentTarget.open)}>
-          <summary className={`vh-nav-link${isActivePath(pathname, ['/explore', '/listing']) ? ' is-active' : ''}`}>Explore <ChevronDown size={13}/></summary>
-          <div className="vy-explore-popover">{exploreLinks.map(item => <Link key={item.href} href={item.href} onClick={() => setExploreOpen(false)}>{item.label}<ArrowUpRight size={14}/></Link>)}</div>
-        </details>
+        <div className="vy-explore-menu">
+          <button type="button" className={`vh-nav-link vy-explore-toggle${isActivePath(pathname, ['/explore', '/listing']) ? ' is-active' : ''}`} aria-expanded={exploreOpen} aria-controls="vy-explore-options" onClick={() => setExploreOpen(open => !open)}>Explore <ChevronDown size={13}/></button>
+          {exploreOpen && <div className="vy-explore-popover" id="vy-explore-options">{exploreLinks.map(item => <Link key={item.href} href={item.href} onClick={() => setExploreOpen(false)}>{item.label}<ArrowUpRight size={14}/></Link>)}</div>}
+        </div>
         {navigation.map(({ label, href, activeOn }) => {
           const active = isActivePath(pathname, activeOn);
           const className = `vh-nav-link${active ? ' is-active' : ''}`;

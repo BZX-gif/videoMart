@@ -1,9 +1,9 @@
+import { Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Clapperboard, Layers3, Radio, ShieldCheck, ShoppingBag, Video } from 'lucide-react';
 import { DemoDialog } from '@/components/demo-dialog';
-import { getApprovedListings } from '@/lib/marketplace';
-import { ListingGrid } from '@/components/listing-grid';
+import { HomeMarketplace, HomeMarketplaceFallback } from '@/components/home-marketplace';
 
 const features = [
   { title: 'Video Editing Services', note: 'Services coming soon', href: '/licensing', icon: Clapperboard },
@@ -19,11 +19,10 @@ const highlights = [
   { icon: Radio, title: 'More ways to create', note: 'Services and live tools coming soon' },
 ];
 
-export default async function Home() {
-  const { listings, configured, failed } = await getApprovedListings();
+export default function Home() {
   return <div className="vy-home vy-homepage">
     <section className="vy-hero" aria-labelledby="home-title">
-      <Image src="/images/vydeora-home-creator.png" alt="Creator wearing headphones in front of a luminous V" fill priority sizes="100vw" className="vy-hero-image" />
+      <Image src="/images/vydeora-home-creator.webp" alt="Creator wearing headphones in front of a luminous V" fill priority unoptimized sizes="100vw" className="vy-hero-image" />
       <div className="vy-hero-shade" aria-hidden="true" />
       <div className="vy-hero-content">
         <div className="vy-hero-copy">
@@ -51,16 +50,7 @@ export default async function Home() {
       </div>
     </section>
 
-    <section className="vy-market-section" aria-labelledby="market-title">
-      <div className="vy-section-heading">
-        <div><span className="vy-eyebrow">THE MARKETPLACE</span><h2 id="market-title">Made by creators.<br /><em>Ready for your next idea.</em></h2><p>Discover original creator-made videos and clear licensing, with every listing reviewed before it appears.</p></div>
-        <Link href="/explore" className="vy-text-link">Explore marketplace <ArrowRight size={16} /></Link>
-      </div>
-      {listings.length ? <ListingGrid listings={listings.slice(0, 4)} /> : <div className="vy-market-empty">
-        <span className="vy-empty-glyph"><Video size={22} /></span><div><span className="vy-eyebrow">{failed ? 'MARKETPLACE PAUSED' : configured ? 'THE FIRST DROP IS COMING' : 'CREATOR-MADE CONTENT'}</span><h3>{failed ? 'The marketplace is taking a moment.' : configured ? 'Every great story starts somewhere.' : 'A considered space for original work.'}</h3><p>{failed ? 'We could not load current listings. Please try again shortly.' : configured ? 'There are no approved listings yet. Apply to share your original work with the community.' : 'Marketplace listings appear here after the secure database connection is configured.'}</p></div><Link className="vy-button vy-button-ghost" href="/seller/apply">Share your work <ArrowUpRight size={15} /></Link>
-      </div>}
-      <div className="vy-section-foot"><span>Only approved listings are shown</span><Link href="/licensing">Understand licensing <ArrowUpRight size={14} /></Link></div>
-    </section>
+    <Suspense fallback={<HomeMarketplaceFallback/>}><HomeMarketplace/></Suspense>
 
     <section className="vy-creator-section">
       <div className="vy-creator-picture"><Image src="/images/creator-workflow.webp" alt="A creative workspace with cinematic lighting" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
