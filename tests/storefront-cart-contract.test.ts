@@ -23,8 +23,9 @@ describe('VYDEORA storefront and cart rollout contract',()=>{
     expect(migration).not.toContain("raise exception 'thumbnail required'");
     expect(migration).toContain("kind='preview'");
   });
-  it('matches the reference navigation without advertising unverified homepage metrics',()=>{
-    expect(header).toContain("label: 'Live'");
+  it('uses Home navigation without advertising unverified homepage metrics',()=>{
+    expect(header).toContain("label: 'Home'");
+    expect(header).not.toContain("label: 'Live'");
     expect(home).toContain('Creator Streaming');
     expect(home).toContain('Live is in development');
     expect(home).not.toContain('2M+');

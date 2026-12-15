@@ -51,17 +51,6 @@ export default async function Home() {
       </div>
     </section>
 
-    <section className="vy-preview-stage" aria-label="Explore the VYDEORA marketplace and creator profiles">
-      <article className="vy-preview-window">
-        <div className="vy-preview-top"><Image src="/images/vydeora-logo.png" alt="VYDEORA" width={134} height={40} /><span className="vy-preview-search">⌕ &nbsp; Search creators...</span><span className="vy-preview-avatar">V</span></div>
-        <div className="vy-preview-content"><span className="vy-preview-kicker">DISCOVER ORIGINAL WORK</span><h2>Find your next<br />favorite creator.</h2><div className="vy-preview-filters"><i>All videos</i><i>Gaming</i><i>Edits</i></div><Image className="vy-preview-art" src="/images/game-world.webp" alt="Cinematic gaming world" width={640} height={360} /></div>
-      </article>
-      <article className="vy-preview-window vy-preview-profile">
-        <div className="vy-preview-top"><Image src="/images/vydeora-logo.png" alt="VYDEORA" width={134} height={40} /><span className="vy-preview-search">⌕ &nbsp; Search videos...</span><span className="vy-preview-avatar">V</span></div>
-        <div className="vy-preview-content"><span className="vy-preview-kicker">CREATOR SPOTLIGHT</span><h2>Made with vision.<br />Shared with purpose.</h2><p>Original videos, with clear licensing and creator credit.</p><Image className="vy-preview-art" src="/images/creator-workflow.webp" alt="Creative video editing workspace" width={640} height={360} /></div>
-      </article>
-    </section>
-
     <section className="vy-market-section" aria-labelledby="market-title">
       <div className="vy-section-heading">
         <div><span className="vy-eyebrow">THE MARKETPLACE</span><h2 id="market-title">Made by creators.<br /><em>Ready for your next idea.</em></h2><p>Discover original creator-made videos and clear licensing, with every listing reviewed before it appears.</p></div>
