@@ -8,6 +8,7 @@ import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import './globals.css';
 import './studio.css';
+import './interior.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { brandName } from '@/lib/brand';
