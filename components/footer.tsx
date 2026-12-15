@@ -1,3 +1,19 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { brandName } from '@/lib/brand';
-export function Footer() { return <footer className="footer"><div className="footer-top"><Link href="/" className="wordmark"><span className="brand-mark">{brandName.slice(0,1).toUpperCase()}</span><span>{brandName}<i>.</i></span></Link><p>Original content. Clear permissions.<br/>Built for the next generation of creators.</p><Link className="footer-cta" href="/explore">Find your next video ↗</Link></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {brandName}. Independent creator marketplace.</span><div><Link href="/licensing">Licensing</Link><Link href="/copyright">Copyright & takedown</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/contact">Contact</Link></div></div><p className="disclaimer">Licensing content does not guarantee platform monetization, views, subscribers or freedom from third-party claims. Buyers and sellers remain responsible for compliance with applicable platform and publisher policies.</p></footer>; }
+
+export function Footer() {
+  return <footer className="footer vh-footer">
+    <div className="vh-footer-main">
+      <div className="vh-footer-brand">
+        <Link href="/" className="vh-brand vh-footer-wordmark"><span className="vh-brand-mark"><span>V</span><i>✳</i></span><span className="vh-brand-type"><b>{brandName}</b><small>THE CREATOR EXCHANGE</small></span></Link>
+        <p>Original gaming footage.<br />New stories, made by you.</p>
+      </div>
+      <div className="vh-footer-column"><span>DISCOVER</span><Link href="/explore">Explore the exchange</Link><Link href="/shorts-pass">Shorts Pass</Link><Link href="/licensing">How licensing works</Link></div>
+      <div className="vh-footer-column"><span>THE DETAILS</span><Link href="/about">About VYDEORA</Link><Link href="/copyright">Copyright & takedown</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link></div>
+      <Link href="/contact" className="vh-footer-contact">Have a good idea?<br /><em>Let’s talk.</em><ArrowUpRight size={20} /></Link>
+    </div>
+    <div className="vh-footer-bottom"><span>© {new Date().getFullYear()} {brandName}. Independent creator marketplace.</span><span>BUILT FOR WHAT YOU MAKE NEXT <i>✳</i></span></div>
+    <p className="vh-footer-disclaimer">Licensing content does not guarantee platform monetization, views, subscribers or freedom from third-party claims. Buyers and sellers remain responsible for compliance with applicable platform and publisher policies.</p>
+  </footer>;
+}
