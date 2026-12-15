@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ArrowUpRight, ChevronDown, Globe2, Menu, Search, X } from 'lucide-react';
 import { brandName } from '@/lib/brand';
 import { AuthStatus } from '@/components/auth-status';
@@ -11,10 +11,10 @@ import { SellerEntry } from '@/components/seller-entry';
 import { isActivePath } from '@/lib/navigation';
 
 const navigation = [
+  { label: 'Home', href: '/', activeOn: ['/'] },
   { label: 'Creators', href: '/creators', activeOn: ['/creators'] },
   { label: 'Services', href: '/licensing', activeOn: ['/licensing'] },
   { label: 'Templates', href: '/shorts-pass', activeOn: ['/shorts-pass'] },
-  { label: 'Home', href: '/', activeOn: ['/'] },
 ] as const;
 const exploreLinks = [
   { label: 'Explore marketplace', href: '/explore' },
@@ -33,6 +33,13 @@ export function Header() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const pathname = usePathname() || '/';
   const close = () => setMobileOpen(false);
+  const handleHomeClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    close();
+    if (pathname === '/') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return <header className="site-header vh-header vy-header">
     <div className="vh-header-inner">
@@ -44,7 +51,8 @@ export function Header() {
         </details>
         {navigation.map(({ label, href, activeOn }) => {
           const active = isActivePath(pathname, activeOn);
-          return <Link key={label} href={href} className={`vh-nav-link${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined}>{label}</Link>;
+          const className = `vh-nav-link${active ? ' is-active' : ''}`;
+          return <Link key={label} href={href} className={className} aria-current={active ? 'page' : undefined} onClick={label === 'Home' ? handleHomeClick : undefined}>{label}</Link>;
         })}
       </nav>
       <form className="vision-header-search vy-header-search" action="/explore" role="search">
@@ -61,7 +69,11 @@ export function Header() {
     </div>
     {mobileOpen && <nav id="vy-mobile-navigation" className="vh-mobile-nav vy-mobile-nav" aria-label="Mobile navigation">
       <Link href="/explore" className="vh-nav-link" onClick={close}>Explore marketplace</Link>
-      {navigation.map(({ label, href, activeOn }) => <Link key={label} href={href} className={`vh-nav-link${isActivePath(pathname, activeOn) ? ' is-active' : ''}`} onClick={close}>{label}</Link>)}
+      {navigation.map(({ label, href, activeOn }) => {
+        const active = isActivePath(pathname, activeOn);
+        const className = `vh-nav-link${active ? ' is-active' : ''}`;
+        return <Link key={label} href={href} className={className} onClick={label === 'Home' ? handleHomeClick : close} aria-current={active ? 'page' : undefined}>{label}</Link>;
+      })}
       <form className="vision-header-search vy-mobile-search" action="/explore"><Search size={16}/><input name="q" type="search" placeholder="Search videos, creators..." aria-label="Search the marketplace"/></form>
       <div className="vy-mobile-auth"><AuthStatus onNavigate={close}/><SellerEntry onNavigate={close}/></div>
     </nav>}
