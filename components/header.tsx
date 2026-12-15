@@ -14,7 +14,7 @@ const navigation = [
   { label: 'Creators', href: '/creators', activeOn: ['/creators'] },
   { label: 'Services', href: '/licensing', activeOn: ['/licensing'] },
   { label: 'Templates', href: '/shorts-pass', activeOn: ['/shorts-pass'] },
-  { label: 'Cart', href: '/cart', activeOn: ['/cart', '/checkout'] },
+  { label: 'Live', href: '/#live', activeOn: ['/'] },
 ] as const;
 const exploreLinks = [
   { label: 'Explore marketplace', href: '/explore' },
