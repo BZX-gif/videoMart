@@ -30,6 +30,7 @@ function Brand() {
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const pathname = usePathname() || '/';
   const close = () => setMobileOpen(false);
@@ -45,9 +46,9 @@ export function Header() {
     <div className="vh-header-inner">
       <Brand />
       <nav className="vh-nav" aria-label="Main navigation">
-        <details className="vy-explore-menu">
+        <details className="vy-explore-menu" open={exploreOpen} onToggle={event => setExploreOpen(event.currentTarget.open)}>
           <summary className={`vh-nav-link${isActivePath(pathname, ['/explore', '/listing']) ? ' is-active' : ''}`}>Explore <ChevronDown size={13}/></summary>
-          <div className="vy-explore-popover">{exploreLinks.map(item => <Link key={item.href} href={item.href}>{item.label}<ArrowUpRight size={14}/></Link>)}</div>
+          <div className="vy-explore-popover">{exploreLinks.map(item => <Link key={item.href} href={item.href} onClick={() => setExploreOpen(false)}>{item.label}<ArrowUpRight size={14}/></Link>)}</div>
         </details>
         {navigation.map(({ label, href, activeOn }) => {
           const active = isActivePath(pathname, activeOn);

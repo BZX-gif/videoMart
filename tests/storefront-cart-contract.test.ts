@@ -25,6 +25,8 @@ describe('VYDEORA storefront and cart rollout contract',()=>{
   });
   it('uses Home navigation without advertising unverified homepage metrics',()=>{
     expect(header).toContain("label: 'Home'");
+    expect(header).toContain('open={exploreOpen}');
+    expect(header).toContain('onClick={() => setExploreOpen(false)}');
     expect(header).not.toContain("label: 'Live'");
     expect(home).toContain('Creator Streaming');
     expect(home).toContain('Live is in development');
