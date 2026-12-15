@@ -7,6 +7,7 @@ import '@fontsource/manrope/800.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import './globals.css';
+import './studio.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { brandName } from '@/lib/brand';
