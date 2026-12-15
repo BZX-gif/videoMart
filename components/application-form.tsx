@@ -25,7 +25,7 @@ export function ApplicationForm() {
       const youtubeInput = String(form.get('youtube') || '').trim();
       const youtubeUrl = youtubeChannelUrl(youtubeInput);
       if (youtubeInput && !youtubeUrl) {
-        throw new Error('Enter a YouTube channel URL, @handle, or channel name. Video links are not channel links.');
+        throw new Error('Enter a YouTube channel URL, @handle, or shorter channel name. Video links are not channel links, and the saved link must be 500 characters or fewer.');
       }
 
       const supabase = createClient();

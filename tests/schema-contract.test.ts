@@ -9,6 +9,7 @@ const locatorSeal=readFileSync(new URL('../supabase/migrations/20261214030853_pr
 const reconciliation=readFileSync(new URL('../supabase/migrations/20261214030917_reconciliation_guard.sql',import.meta.url),'utf8');
 const availableProjection=readFileSync(new URL('../supabase/migrations/20261214031108_available_licence_listing_projection.sql',import.meta.url),'utf8');
 const userWriteProtection=readFileSync(new URL('../supabase/migrations/20261214134016_revoke_public_user_mutations.sql',import.meta.url),'utf8');
+const sellerApplicationFix=readFileSync(new URL('../supabase/migrations/20261215090000_fix_seller_application_youtube_url_check.sql',import.meta.url),'utf8');
 describe('database security and workflow contract (migration-source checks)',()=>{
   it('enables row-level security across user, listing, purchase, money, copyright and admin data',()=>{
     for(const table of ['users','seller_profiles','listings','listing_assets','listing_licences','ownership_declarations','purchase_requests','purchases','licence_certificates','download_authorizations','transactions','seller_earnings','payout_requests','favourites','copyright_reports','admin_actions','notifications','contact_messages'])
@@ -75,6 +76,13 @@ describe('database security and workflow contract (migration-source checks)',()=
   it('does not advertise a sold-out licence in the public listing projection',()=>{
     expect(availableProjection).toContain('public.is_listing_license_available(l.id,x.kind)');
     expect(availableProjection).toContain("order by case x.kind when 'non_exclusive' then 0 else 1 end");
+  });
+  it('allows canonical HTTPS YouTube channel hosts and bounds optional URLs to the database column rule',()=>{
+    expect(sellerApplicationFix).toContain("youtube_url like 'https://youtube.com/%'");
+    expect(sellerApplicationFix).toContain("youtube_url like 'https://www.youtube.com/%'");
+    expect(sellerApplicationFix).toContain("youtube_url like 'https://m.youtube.com/%'");
+    expect(sellerApplicationFix).toContain('char_length(youtube_url) <= 500');
+    expect(sellerApplicationFix).toContain('drop constraint if exists seller_applications_youtube_url_check');
   });
   it('blocks direct role escalation through public.users',()=>{
     expect(sql).toContain("case when wanted='seller' then 'seller'::public.account_role else 'buyer'::public.account_role end");

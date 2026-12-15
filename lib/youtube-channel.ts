@@ -1,4 +1,10 @@
 const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com']);
+const MAX_STORED_YOUTUBE_URL_LENGTH = 500;
+
+function databaseSafeYoutubeUrl(url: string): string | null {
+  return url.length <= MAX_STORED_YOUTUBE_URL_LENGTH ? url : null;
+}
+
 const CHANNEL_PATH = /^\/(?:@[A-Za-z0-9._-]{1,100}|channel\/UC[A-Za-z0-9_-]{10,}|c\/[A-Za-z0-9._-]{1,100}|user\/[A-Za-z0-9._-]{1,100})\/?$/;
 
 /**
@@ -17,7 +23,7 @@ export function youtubeChannelUrl(value: string): string | null {
     try {
       const url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
       if (!YOUTUBE_HOSTS.has(url.hostname.toLowerCase()) || !CHANNEL_PATH.test(url.pathname)) return null;
-      return `https://www.youtube.com${url.pathname.replace(/\/$/, '')}`;
+      return databaseSafeYoutubeUrl(`https://www.youtube.com${url.pathname.replace(/\/$/, '')}`);
     } catch {
       return null;
     }
@@ -27,7 +33,7 @@ export function youtubeChannelUrl(value: string): string | null {
   // (or other display-name punctuation) are discoverable via YouTube search.
   const handle = input.replace(/^@/, '');
   if (/^[A-Za-z0-9._-]{1,100}$/.test(handle)) {
-    return `https://www.youtube.com/@${encodeURIComponent(handle)}`;
+    return databaseSafeYoutubeUrl(`https://www.youtube.com/@${encodeURIComponent(handle)}`);
   }
-  return `https://www.youtube.com/results?search_query=${encodeURIComponent(input)}`;
+  return databaseSafeYoutubeUrl(`https://www.youtube.com/results?search_query=${encodeURIComponent(input)}`);
 }
