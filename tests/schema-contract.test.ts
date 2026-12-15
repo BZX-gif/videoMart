@@ -9,7 +9,7 @@ const locatorSeal=readFileSync(new URL('../supabase/migrations/20261214030853_pr
 const reconciliation=readFileSync(new URL('../supabase/migrations/20261214030917_reconciliation_guard.sql',import.meta.url),'utf8');
 const availableProjection=readFileSync(new URL('../supabase/migrations/20261214031108_available_licence_listing_projection.sql',import.meta.url),'utf8');
 const userWriteProtection=readFileSync(new URL('../supabase/migrations/20261214134016_revoke_public_user_mutations.sql',import.meta.url),'utf8');
-const sellerApplicationFix=readFileSync(new URL('../supabase/migrations/20261215090000_fix_seller_application_youtube_url_check.sql',import.meta.url),'utf8');
+const sellerApplicationFix=readFileSync(new URL('../supabase/migrations/20261215113714_fix_seller_application_youtube_url_check.sql',import.meta.url),'utf8');
 describe('database security and workflow contract (migration-source checks)',()=>{
   it('enables row-level security across user, listing, purchase, money, copyright and admin data',()=>{
     for(const table of ['users','seller_profiles','listings','listing_assets','listing_licences','ownership_declarations','purchase_requests','purchases','licence_certificates','download_authorizations','transactions','seller_earnings','payout_requests','favourites','copyright_reports','admin_actions','notifications','contact_messages'])
