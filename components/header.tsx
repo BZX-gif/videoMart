@@ -13,7 +13,7 @@ const navigation = [
   { label: 'Creators', href: '/creators', activeOn: ['/creators'] },
   { label: 'Services', href: '/licensing', activeOn: ['/licensing'] },
   { label: 'Templates', href: '/shorts-pass', activeOn: ['/shorts-pass'] },
-  { label: 'Live', href: '/shorts-pass', activeOn: [] },
+  { label: 'Cart', href: '/cart', activeOn: ['/cart', '/checkout'] },
 ] as const;
 const exploreLinks = [
   { label: 'Explore marketplace', href: '/explore' },

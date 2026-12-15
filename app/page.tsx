@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Clapperboard, Layers3, Radio, Sparkles, Video } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clapperboard, Layers3, Sparkles, Video } from 'lucide-react';
 import { DemoDialog } from '@/components/demo-dialog';
 import { getApprovedListings } from '@/lib/marketplace';
 import { ListingGrid } from '@/components/listing-grid';
@@ -8,16 +8,8 @@ import { ListingGrid } from '@/components/listing-grid';
 const features = [
   { title: 'Video Editing Services', note: 'Service marketplace in development', href: '/licensing', icon: Clapperboard },
   { title: 'Templates & Presets', note: 'Templates are coming soon', href: '/shorts-pass', icon: Layers3 },
-  { title: 'Creator Streaming', note: 'A live creator space is in development', href: '/shorts-pass', icon: Radio },
   { title: 'Digital Products', note: 'Explore creator-made videos', href: '/explore', icon: Sparkles },
 ];
-const referenceMetrics = [
-  ['2M+', 'Creators & buyers'],
-  ['4.8/5', 'Platform rating'],
-  ['10M+', 'Assets delivered'],
-  ['Global', 'Trusted by creators worldwide'],
-];
-
 export default async function Home() {
   const { listings, configured, failed } = await getApprovedListings();
   return <div className="vy-home vy-homepage">
@@ -26,26 +18,20 @@ export default async function Home() {
       <div className="vy-hero-shade" aria-hidden="true"/>
       <div className="vy-hero-content">
         <div className="vy-hero-copy">
-          <span className="vy-eyebrow">CREATE · EDIT · STREAM · GROW</span>
+          <span className="vy-eyebrow">CREATE · EDIT · LICENSE · GROW</span>
           <h1 id="home-title">Create without<br/><em>limits.</em></h1>
           <p>The ultimate creator platform for editing services, premium templates, and more.</p>
           <div className="vy-hero-actions">
             <Link href="/explore" className="vy-button vy-button-primary">Explore Marketplace <ArrowRight size={17}/></Link>
             <DemoDialog/>
           </div>
-          <div className="vy-hero-note"><span><span className="vy-live-dot"/> A creator-first exchange</span><span>Built for what you make next</span></div>
+          <div className="vy-hero-note"><span>A creator-first exchange</span><span>Built for what you make next</span></div>
         </div>
         <div className="vy-feature-stack" aria-label="Explore VYDEORA features">
           {features.map(({ title, note, href, icon: Icon }) => <Link className="vy-feature-card" href={href} key={title}>
             <span className="vy-feature-icon"><Icon size={17}/></span><span className="vy-feature-copy"><b>{title}</b><small>{note}</small></span><ArrowUpRight size={15} className="vy-feature-arrow"/>
           </Link>)}
         </div>
-      </div>
-      <div className="vy-metrics-wrap">
-        <div className="vy-metrics">
-          {referenceMetrics.map(([value, label]) => <div className="vy-metric" key={label}><strong>{value}</strong><span>{label}</span></div>)}
-        </div>
-        <p className="vy-metric-disclaimer">Illustrative values from the visual reference only — not verified VYDEORA business statistics.</p>
       </div>
       <span className="vy-hero-index">VYDEORA / THE CREATOR EXCHANGE <i>01 — 04</i></span>
     </section>
