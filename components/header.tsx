@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowUpRight, ChevronDown, Globe2, Menu, Search, X } from 'lucide-react';
@@ -23,8 +24,7 @@ const exploreLinks = [
 
 function Brand() {
   return <Link href="/" className="vh-brand" aria-label={`${brandName} home`}>
-    <span className="vy-logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 5h7l5 15 5-15h7L19 27h-6L4 5Z"/><path d="M9 5h3l4 12 4-12h3"/></svg></span>
-    <span className="vh-brand-type"><b>{brandName}</b><small>CREATE WITHOUT LIMITS</small></span>
+    <Image className="vy-brand-lockup" src="/images/vydeora-logo.png" alt="" width={268} height={80} priority />
   </Link>;
 }
 
