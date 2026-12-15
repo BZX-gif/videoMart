@@ -48,7 +48,7 @@ export default async function Home() {
       </div>
       <div className="vh-platform-grid">
         <Link href="/explore?platform=youtube" className="vh-platform vh-platform-wide">
-          <Image src="/images/game-world.webp" alt="Concept artwork of a moonlit observatory in a fictional adventure game" fill sizes="(max-width: 700px) 100vw, 60vw" className="vh-platform-image" />
+          <Image src="/images/youtube-creative.png" alt="A video creator shaping a cinematic gaming story at an edit desk" fill sizes="(max-width: 700px) 100vw, 60vw" className="vh-platform-image" />
           <div className="vh-platform-shade" />
           <span className="vh-platform-number">01 / VIDEO</span>
           <div className="vh-platform-copy"><span className="vh-platform-label"><Clapperboard size={14} /> LONG FORM + SHORTS</span><h3>YouTube</h3><p>Big worlds. Small moments. Find footage for both.</p></div>
