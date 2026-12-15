@@ -47,7 +47,7 @@ export function SellerEntry({ onNavigate }: { onNavigate?: () => void }) {
   }, [refreshState]);
 
   const approved = state === 'approved';
-  const label = state === 'loading' ? 'Seller access' : state === 'approved' ? 'Seller studio' : state === 'pending' ? 'Application pending' : state === 'rejected' ? 'Revise application' : state === 'suspended' ? 'Seller account' : state === 'incomplete' ? 'Complete application' : 'Become a seller';
+  const label = state === 'loading' ? 'Get started' : state === 'approved' ? 'Seller studio' : state === 'pending' ? 'Application pending' : state === 'rejected' ? 'Revise application' : state === 'suspended' ? 'Seller account' : state === 'incomplete' ? 'Complete application' : 'Get started';
   return <Link href={approved ? '/seller' : '/seller/apply'} className="button button-small seller-entry" onClick={onNavigate} aria-label={label}>
     <span>{label}</span><ArrowUpRight size={15} aria-hidden="true" />
   </Link>;
