@@ -12,6 +12,7 @@ import './interior.css';
 import './design-system.css';
 import './frame.css';
 import './vision.css';
+import './vydeora.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { SiteFrame } from '@/components/site-frame';

@@ -6,7 +6,7 @@ export function Footer() {
   return <footer className="footer vh-footer">
     <div className="vh-footer-main">
       <div className="vh-footer-brand">
-        <Link href="/" className="vh-brand vh-footer-wordmark"><span className="vh-brand-mark"><span>V</span><i>✳</i></span><span className="vh-brand-type"><b>{brandName}</b><small>THE CREATOR EXCHANGE</small></span></Link>
+        <Link href="/" className="vh-brand vh-footer-wordmark"><span className="vy-logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 5h7l5 15 5-15h7L19 27h-6L4 5Z"/><path d="M9 5h3l4 12 4-12h3"/></svg></span><span className="vh-brand-type"><b>{brandName}</b><small>THE CREATOR EXCHANGE</small></span></Link>
         <p>Original gaming footage.<br />New stories, made by you.</p>
       </div>
       <div className="vh-footer-column"><span>DISCOVER</span><Link href="/explore">Explore the exchange</Link><Link href="/shorts-pass">Shorts Pass</Link><Link href="/licensing">How licensing works</Link></div>
