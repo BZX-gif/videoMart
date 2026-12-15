@@ -21,4 +21,11 @@ describe('youtubeChannelUrl', () => {
     expect(youtubeChannelUrl('youtube.com/watch?v=abc')).toBeNull();
     expect(youtubeChannelUrl('https://youtube.com.evil.test/@creator')).toBeNull();
   });
+
+  it('never returns a URL that violates the seller_applications length constraint', () => {
+    expect(youtubeChannelUrl('x'.repeat(500))).toBeNull();
+    const url = youtubeChannelUrl('A reasonably short gaming creator name');
+    expect(url).not.toBeNull();
+    expect(url!.length).toBeLessThanOrEqual(500);
+  });
 });

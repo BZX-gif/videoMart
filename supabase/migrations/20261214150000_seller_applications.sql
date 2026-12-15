@@ -4,7 +4,7 @@ create table public.seller_applications (
   full_name text not null check (char_length(full_name) between 2 and 120),
   mobile text not null check (char_length(mobile) between 7 and 25),
   instagram_handle text not null check (instagram_handle ~ '^[A-Za-z0-9._]{1,30}$'),
-  youtube_url text check (youtube_url is null or (char_length(youtube_url) <= 500 and youtube_url ~ '^https://(www\.)?youtube\.com/')),
+  youtube_url text check (youtube_url is null or (char_length(youtube_url) <= 500 and (youtube_url like 'https://youtube.com/%' or youtube_url like 'https://www.youtube.com/%' or youtube_url like 'https://m.youtube.com/%'))),
   gaming_titles text not null check (char_length(gaming_titles) between 2 and 500),
   content_description text not null check (char_length(content_description) between 10 and 2000),
   rights_confirmed boolean not null check (rights_confirmed),
