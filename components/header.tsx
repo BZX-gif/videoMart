@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { brandName } from '@/lib/brand';
@@ -26,7 +26,7 @@ export function Header() {
   return <header className="site-header vh-header">
     <div className="vh-header-inner">
       <Link href="/" className="vh-brand" aria-label={`${brandName} home`}>
-        <span className="vh-brand-mark"><span>V</span><i>✳</i></span>
+        <span className="vh-brand-mark"><span>V</span></span>
         <span className="vh-brand-type"><b>{brandName}</b><small>THE CREATOR EXCHANGE</small></span>
       </Link>
       <nav className="vh-nav" aria-label="Main navigation">
@@ -35,7 +35,7 @@ export function Header() {
           return <Link key={href} href={href} className={`vh-nav-link${active ? ' is-active' : ''}`} aria-current={active ? (pathname === href ? 'page' : 'location') : undefined}>{label}</Link>;
         })}
       </nav>
-      <div className="vh-header-actions"><AuthStatus /><SellerEntry /></div>
+      <form className="vision-header-search" action="/explore"><Search size={16}/><input name="q" type="search" aria-label="Search videos" placeholder="Search videos..." /></form><div className="vh-header-actions"><AuthStatus /><SellerEntry /></div>
       <button
         className="vh-menu-button"
         type="button"
