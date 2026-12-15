@@ -1,89 +1,28 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Clapperboard, Gamepad2, ShieldCheck } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Play, Sparkles } from 'lucide-react';
 import { getApprovedListings } from '@/lib/marketplace';
 import { ListingGrid } from '@/components/listing-grid';
 
-const principles = [
-  ['01', 'Find the frame', 'Browse original gaming footage from independent creators.'],
-  ['02', 'Know the terms', 'Understand what a licence lets you do before you inquire.'],
-  ['03', 'Make it yours', 'Build your edit, give credit, and make something new.'],
+const steps = [
+  ['01', 'Find a moment', 'Explore original gaming footage made by independent creators.'],
+  ['02', 'Make it make sense', 'Get to know the creator and the licence before you make an inquiry.'],
+  ['03', 'Make something new', 'Take a great starting point and turn it into a story of your own.'],
 ];
 
 export default async function Home() {
   const { listings, configured, failed } = await getApprovedListings();
-
-  return <div className="vy-home">
-    <section className="vh-hero">
-      <div className="vh-hero-grid">
-        <div className="vh-copy">
-          <div className="vh-eyebrow"><span /> A NEW KIND OF CREATOR EXCHANGE <span className="vh-eyebrow-id">V / 001</span></div>
-          <h1>The game is<br />only half the<br /><em>story.</em></h1>
-          <p>Find original gaming footage made by creators. License it with clarity. Turn it into something only you could make.</p>
-          <div className="vh-actions">
-            <Link href="/explore" className="vh-button vh-button-dark">Explore the exchange <ArrowRight size={17} /></Link>
-            <Link href="/seller/apply" className="vh-text-cta">Put your work in play <ArrowUpRight size={17} /></Link>
-          </div>
-          <div className="vh-hero-note"><span><ShieldCheck size={15} /> Clear terms, before you create</span><span>Independent creators. Original footage.</span></div>
-        </div>
-        <figure className="vh-artwork">
-          <Image src="/images/hero-kinetic.webp" alt="Sculptural film ribbon holding glimpses of three fictional game worlds" fill priority sizes="(max-width: 760px) 100vw, 58vw" className="vh-artwork-image" />
-          <figcaption><span>THE VYDEORA EXCHANGE</span><span>IMAGINED WORLDS / 01</span></figcaption>
-          <span className="vh-artwork-orbit" aria-hidden="true">V</span>
-        </figure>
-      </div>
-      <div className="vh-hero-footer"><span>ORIGINAL CONTENT, DIRECT FROM CREATORS</span><span>SCROLL TO EXPLORE <ArrowDownRight size={14} /></span></div>
+  return <div className="vy-home new-home">
+    <section className="new-hero">
+      <div className="new-hero-copy"><div className="new-overline"><span className="new-dot" /> THE MARKETPLACE FOR CREATOR-MADE VIDEO</div><h1>Good stories<br />start <em>somewhere.</em></h1><p>Discover original gaming footage from independent creators. Find the moment that makes your next idea come alive.</p><div className="new-actions"><Link href="/explore" className="new-button">Explore the marketplace <ArrowUpRight size={18} /></Link><Link href="/seller/apply" className="new-quiet-link">Sell your videos <ArrowRight size={17} /></Link></div><div className="new-hero-caption"><span>MADE FOR THE MAKERS</span><span>SCROLL TO DISCOVER <ArrowDown size={14} /></span></div></div>
+      <div className="new-hero-art"><Image src="/images/vydeora-world.png" alt="A dreamlike digital landscape with a figure facing luminous glass forms" fill priority sizes="(max-width: 850px) 100vw, 55vw" className="new-art-image" /><div className="new-art-top"><span>AN OPEN WORLD OF IDEAS</span><Sparkles size={17} /></div><div className="new-art-title"><span>CREATIVE EXCHANGE / 001</span><strong>A different<br /><em>point of view.</em></strong></div><div className="new-art-bottom"><span>YOUR NEXT STORY STARTS HERE</span><span className="new-play"><Play size={15} fill="currentColor" /></span></div><span className="new-art-stamp">V<br /><small>®</small></span></div>
     </section>
-
-    <section className="vh-manifesto" aria-label="Our marketplace promise">
-      <span className="vh-manifesto-index">A BETTER WAY TO MAKE</span>
-      <p>Not another content dump.<br /><em>A better starting point.</em></p>
-      <span className="vh-manifesto-sign">VYDEORA <span>✳</span></span>
-    </section>
-
-    <section className="vh-platforms" id="platforms">
-      <div className="vh-section-heading">
-        <div><span className="vh-kicker">01 / PICK YOUR PLAYGROUND</span><h2>One source.<br /><em>Infinite edits.</em></h2></div>
-        <p>Original gaming moments for the platforms where your ideas live.</p>
-      </div>
-      <div className="vh-platform-grid">
-        <Link href="/explore?platform=youtube" className="vh-platform vh-platform-wide">
-          <Image src="/images/youtube-creative.png" alt="A video creator shaping a cinematic gaming story at an edit desk" fill sizes="(max-width: 700px) 100vw, 60vw" className="vh-platform-image" />
-          <div className="vh-platform-shade" />
-          <span className="vh-platform-number">01 / VIDEO</span>
-          <div className="vh-platform-copy"><span className="vh-platform-label"><Clapperboard size={14} /> LONG FORM + SHORTS</span><h3>YouTube</h3><p>Big worlds. Small moments. Find footage for both.</p></div>
-          <span className="vh-circle-arrow"><ArrowUpRight size={19} /></span>
-        </Link>
-        <Link href="/explore?platform=instagram" className="vh-platform vh-platform-tall">
-          <Image src="/images/creator-workflow.webp" alt="A creator arranging original gaming frames on a print sheet beside a phone" fill sizes="(max-width: 700px) 100vw, 42vw" className="vh-platform-image" />
-          <div className="vh-platform-shade" />
-          <span className="vh-platform-number">02 / SOCIAL</span>
-          <div className="vh-platform-copy"><span className="vh-platform-label"><Gamepad2 size={14} /> REELS + EDITS</span><h3>Instagram</h3><p>Make a moment move at scroll speed.</p></div>
-          <span className="vh-circle-arrow"><ArrowUpRight size={19} /></span>
-        </Link>
-      </div>
-      <div className="vh-platform-foot"><span>MORE FORMATS, MORE WORLDS</span><Link href="/explore">Explore all content <ArrowRight size={15} /></Link></div>
-    </section>
-
-    <section className="vh-library" id="exchange">
-      <div className="vh-library-top"><div><span className="vh-kicker">02 / THE EXCHANGE</span><h2>Find your<br /><em>first frame.</em></h2></div><p>Browse the work. Read the licence. Reach out to the creator.</p></div>
-      {listings.length ? <ListingGrid listings={listings.slice(0, 6)} /> : <div className="vh-empty-library">
-        <div className="vh-empty-number">{failed ? '—' : '01'}</div>
-        <div className="vh-empty-copy"><span className="vh-kicker">{failed ? 'TEMPORARY PAUSE' : 'THE FIRST DROP IS COMING'}</span><h3>{failed ? 'The exchange is taking a breath.' : 'Every great library starts with one frame.'}</h3><p>{failed ? 'We couldn’t load the marketplace right now. Give it another moment.' : configured ? 'Bring your original gaming footage to a place built for creators and the people who make with them.' : 'Creator listings will appear here as the marketplace opens.'}</p><Link href="/seller/apply" className="vh-text-cta">Apply to share your work <ArrowUpRight size={16} /></Link></div>
-      </div>}
-    </section>
-
-    <section className="vh-process">
-      <div className="vh-process-head"><span className="vh-kicker">03 / A SIMPLE CREATIVE LOOP</span><h2>From <em>play</em><br />to premiere.</h2><p>Good footage is only the beginning. Here’s how the exchange gets you from one to the other.</p></div>
-      <div className="vh-process-list">{principles.map(([index, title, description]) => <article className="vh-process-row" key={index}><span>{index}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight size={16} /></article>)}</div>
-      <Link href="/licensing" className="vh-process-link">Understand creator licensing <ArrowRight size={16} /></Link>
-    </section>
-
-    <section className="vh-pass">
-      <div className="vh-pass-art"><span>VYDEORA / SHORT FORM</span><strong>30<small>SEC<br />STORIES</small></strong></div>
-      <div className="vh-pass-copy"><span className="vh-kicker">IN DEVELOPMENT / GAMING SHORTS PASS</span><h2>Small clip.<br /><em>Full impact.</em></h2><p>A proposed collection of eligible gaming Shorts, made for creators who think fast and cut with purpose.</p><Link href="/shorts-pass" className="vh-button vh-button-light">Meet the Shorts Pass <ArrowRight size={16} /></Link><small>Proposed at ₹30/month. No payments are being collected.</small></div>
-    </section>
-
-    <section className="vh-last-call"><span className="vh-kicker">A NEW STORY IS WAITING</span><h2>What will you<br /><em>make of it?</em></h2><Link href="/explore" className="vh-button vh-button-dark">Find your frame <ArrowRight size={17} /></Link></section>
+    <div className="new-marquee"><span>THE WORLD IS FULL OF STORIES</span><i>✳</i><span>FIND ONE THAT MOVES YOU</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i><span>THE WORLD IS FULL OF STORIES</span></div>
+    <section className="new-intro new-section"><div className="new-section-label"><span>01 / THE IDEA</span><span>A LITTLE DIFFERENT<br />BY DESIGN ↘</span></div><div className="new-intro-body"><h2>For the moments<br />that become <em>more.</em></h2><div><span className="new-spark">✳</span><p>Every great video starts with a spark. We bring original gaming footage and creative people together, so one good moment can become something entirely new.</p><Link href="/about" className="new-inline-link">A little more about us <ArrowUpRight size={16} /></Link></div></div></section>
+    <section className="new-discover new-section"><div className="new-heading"><div><div className="new-overline">02 / YOUR NEXT IDEA AWAITS</div><h2>Find your<br /><em>kind of magic.</em></h2></div><p>Whatever you’re making, there’s a world of inspiration waiting to be discovered.</p></div><div className="new-collections"><Link className="new-collection new-collection-one" href="/explore?platform=youtube"><div className="new-collection-top"><span>01 / THE BIG PICTURE</span><ArrowUpRight size={21} /></div><div className="new-orbit"><span>▶</span></div><div className="new-collection-bottom"><span>LONG FORM + SHORTS</span><h3>YouTube<span>↗</span></h3><p>For the stories you can’t look away from.</p></div></Link><Link className="new-collection new-collection-two" href="/explore?platform=instagram"><div className="new-collection-top"><span>02 / THE LITTLE MOMENTS</span><ArrowUpRight size={21} /></div><div className="new-flower">✳</div><div className="new-collection-bottom"><span>REELS + EDITS</span><h3>Instagram<span>↗</span></h3><p>For the moments made to move people.</p></div></Link></div><div className="new-collection-foot"><span>GOOD IDEAS COME IN EVERY FORMAT.</span><Link href="/explore">See everything <ArrowRight size={16} /></Link></div></section>
+    <section className="new-library new-section"><div className="new-heading"><div><div className="new-overline">03 / THE MARKETPLACE</div><h2>Meet your<br /><em>next inspiration.</em></h2></div><p>Browse the work, understand the terms, and connect with the person behind it.</p></div>{listings.length ? <ListingGrid listings={listings.slice(0,6)} /> : <div className="new-empty"><div className="new-empty-art">✳</div><div><div className="new-overline">{failed ? 'A LITTLE PAUSE' : 'SOMETHING GOOD IS COMING'}</div><h3>{failed ? 'The marketplace is taking a moment.' : 'Every great story has a first chapter.'}</h3><p>{failed ? 'We couldn’t load the marketplace right now. Please try again shortly.' : configured ? 'Our marketplace is growing. Bring your original gaming footage to a place made for creators.' : 'Creator listings will appear here as the marketplace opens.'}</p><Link href="/seller/apply" className="new-inline-link">Share your work with us <ArrowUpRight size={16} /></Link></div></div>}</section>
+    <section className="new-how new-section"><div className="new-how-intro"><div className="new-overline">04 / HOW IT WORKS</div><h2>From play<br />to <em>possibility.</em></h2><p>Good footage is just the beginning. Here’s how to make the most of it.</p><Link href="/licensing" className="new-inline-link">The lowdown on licensing <ArrowUpRight size={16} /></Link></div><div className="new-steps">{steps.map(([n,title,desc]) => <article key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={18}/></article>)}</div></section>
+    <section className="new-creator new-section"><div className="new-creator-art"><span>CREATOR TO CREATOR / VYDEORA</span><strong>Made<br />to be<br /><em>made.</em></strong><span className="new-creator-star">✳</span><small>YOUR WORK HAS A WORLD OF POSSIBILITY.</small></div><div className="new-creator-copy"><div className="new-overline">FOR THE PEOPLE BEHIND THE PLAY</div><h2>Your work.<br /><em>New worlds.</em></h2><p>You made something worth sharing. Give your original gaming footage a place to be discovered by people looking for their next idea.</p><Link href="/seller/apply" className="new-button">Become a creator <ArrowUpRight size={18} /></Link><Link href="/shorts-pass" className="new-pass-link">Discover the proposed Shorts Pass <ArrowRight size={15}/></Link></div></section>
+    <section className="new-final"><span className="new-overline">A WORLD OF STORIES IS WAITING</span><h2>What will you<br /><em>make of it?</em></h2><Link href="/explore" className="new-button">Find your inspiration <ArrowUpRight size={18}/></Link><span className="new-final-star">✳</span></section>
   </div>;
 }
